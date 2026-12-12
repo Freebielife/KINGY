@@ -1,0 +1,25 @@
+name: Verify standalone KINGY interface
+on:
+  push:
+    paths:
+      - 'web/**'
+      - 'assets/**'
+      - 'tests/ui-smoke.cjs'
+      - 'build.py'
+      - '.github/workflows/ui-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: python3 build.py && python3 verify.py
+      - run: node tests/ui-smoke.cjs
+        env:
+          CHROME_BIN: /usr/bin/google-chrome

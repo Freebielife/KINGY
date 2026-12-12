@@ -62,7 +62,7 @@
   "logo_file": "web/project-logo.webp",
   "logo_origin": "token_metadata",
   "logo_source": "https://i.ibb.co/FbTCKRP/logotokenkingy.png",
-  "flag_source": "User-selected TONecoFlags #061; TONecoFlags-catalog-standalone.html",
+  "flag_source": "Флаги №061: original alpha WebM embedded in TONecoFlags-catalog-standalone.html; transcoded to 33-frame transparent WebP",
   "service_provenance": {
     "0:f8b8635d0786b77f9da660e65fd31d670a675dd4302facba692f46b571eb5360": {
       "category": "custody",
@@ -77,7 +77,8 @@
   "max_html_bytes": 2500000,
   "ui": {
     "holders_initial": 10,
-    "holders_expanded": 20
+    "holders_expanded": 20,
+    "revision": "KINGY 2026-12-12 graphite-emerald"
   },
   "methodology": {
     "valuation": "last observed swap in primary_pool times CURRENT total supply; not circulating market cap",
@@ -96,7 +97,7 @@
       "file": "web/project-logo.webp"
     },
     "sectionFlag": {
-      "source": "User-selected TONecoFlags #061; TONecoFlags-catalog-standalone.html",
+      "source": "Флаги №061: original alpha WebM embedded in TONecoFlags-catalog-standalone.html; transcoded to 33-frame transparent WebP",
       "catalogueKey": null,
       "emoji": null,
       "file": "web/project-flag.webp"

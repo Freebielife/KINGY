@@ -16,6 +16,7 @@ import assets
 import service_registry
 import observatory
 import pools
+import supply
 import trades
 import trade_history
 import badges
@@ -49,6 +50,9 @@ def refresh() -> dict:
 
     def stage(key, read, *, interval=0):
         prior = snap.get(key, {})
+        last = snap.get("refreshStatus", {}).get(key, {})
+        if key in ("pools", "staking", "vesting") and now - int(last.get("attemptedAt", 0)) < interval and last.get("ok") is not None:
+            return
         snap.setdefault("refreshStatus", {})[key] = {"attemptedAt": now, "ok": None}
         if prior and now - int(prior.get("asOf", 0)) < interval:
             return
@@ -102,7 +106,9 @@ def refresh() -> dict:
     save(snap)
     stage("rates", lambda _: {"asOf": now, "rows": trades.rates()},
           interval=6*3600)
-    stage("pools", lambda _: pools.collect(now), interval=24*3600)
+    stage("pools", lambda prior: pools.collect(now, prior), interval=86400)
+    stage("staking", lambda prior: supply.staking(now, prior), interval=86400)
+    stage("vesting", lambda _: supply.vesting(now), interval=86400)
     # Deep account metadata is verified slowly across many refreshes; a large
     # balance alone must never be used to assert a named service.
     stage("identity", lambda _: observatory.identity(snap, now, budget=6, pace=0.2))
