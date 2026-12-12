@@ -86,7 +86,8 @@
     "holders": "balances excluding known services and identified contracts; unclassified accounts may remain until verified",
     "burns": "accepted burn notifications and zero-address transfers shown as distinct evidence",
     "usd": "historical TON/USD rate from CoinGecko",
-    "history": "incremental confirmed swaps; missing intervals remain partial"
+    "history": "incremental confirmed swaps; missing intervals remain partial",
+    "dedustAmounts": "Executed dedust_swap pool logs; gas and router refunds excluded"
   },
   "branding": {
     "hero": {

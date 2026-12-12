@@ -24,3 +24,10 @@ Foundation version: 1.3.0. Holders show 10, expandable to top 20.
 Run `python3 build.py` for an atomic bundle and `build/report.json` size report.
 No external fonts, scripts or images are needed to render the saved page. Fresh data checks and manual wallet lookups require network access.
 Cloudflare dispatch registration and GitHub repository access remain separate deployment steps. No credentials go into HTML.
+
+DeDust prices and volumes use executed amounts from the pool's external
+`dedust_swap` log. Attached TON, excess gas and router refunds are excluded.
+Both live collection and historical backfill read pool transaction pages;
+`verify.py` rejects DeDust rows without this amount provenance. The regression
+in `tests/test_swap_amounts.py` covers the 2026-12-11 KINGY sale that produced
+an incorrect +3848% display from an action summary including refunded TON.

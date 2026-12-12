@@ -1,7 +1,6 @@
 """Bounded, resumable backfill of verified swaps, separate from live updates."""
 import copy
 import time
-from urllib.parse import urlencode
 
 import trades
 
@@ -41,13 +40,10 @@ def refresh(snapshot, now, *, page_budget=4, save=None):
             used += 1
             state = states[pool]
             before = int(state["beforeLt"])
-            params = {"limit": 100}
-            if before:
-                params["before_lt"] = before
             try:
                 if used > 1:
                     time.sleep(1.05)
-                page = trades.fetch(f"/accounts/{pool}/events?" + urlencode(params))
+                page = trades.pool_page(pool, before or None)
                 events = page["events"]
                 if not isinstance(events, list):
                     raise ValueError("Malformed history page")

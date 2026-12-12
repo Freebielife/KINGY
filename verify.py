@@ -29,6 +29,8 @@ for key, kinds in (("trades", {"buy", "sell"}), ("burns", {"burn"})):
         if key == "trades":
             assert Decimal(row["ton"]) > 0
             assert row["pool"] in POOLS and row["dex"] == POOLS[row["pool"]][1]
+            if POOLS[row["pool"]][0] == 'dedust':
+                assert row.get('amountSource') == 'dedust_swap', 'Unverified DeDust action amount'
         seen.add(row["tx"])
 if "holders" in snapshot:
     holders = snapshot["holders"]
